@@ -5,6 +5,8 @@ public class PlayerInventory : MonoBehaviour
 {
     public int maxCapacity = 5;
 
+    public GameObject completionPanel;
+
     private int carriedCans = 0;
     private int totalDeposited = 0;
 
@@ -50,6 +52,11 @@ public class PlayerInventory : MonoBehaviour
         Debug.Log("Deposited " + deposited +
                   " cans! Total deposited: " +
                   totalDeposited + "/10");
+
+        if (totalDeposited >= 10)
+        {
+            completionPanel.SetActive(true);
+        }
 
         return deposited;
     }

@@ -9,6 +9,11 @@ public class SceneLoader : MonoBehaviour
         SceneManager.LoadScene("Level1_Park");
     }
 
+    public void LoadMazeLevel()
+    {
+        SceneManager.LoadScene("MazeLvl_1");
+    }
+
     public void QuitGame()
     {
         Debug.Log("Quitting Petrus POV...");
