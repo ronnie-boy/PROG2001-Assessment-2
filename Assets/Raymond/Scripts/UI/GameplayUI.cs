@@ -6,25 +6,24 @@ public class GameplayUI : MonoBehaviour
 {
     public PlayerInventory playerInventory;
 
-    public TMP_Text carriedCansText;
-    public TMP_Text depositedCansText;
-    public TMP_Text objectiveText;
-    public TMP_Text feedbackText;
+    public TMP_Text CarriedCans_Text;
+    public TMP_Text DepositedCans_Text;
+    public TMP_Text Objective_Text;
 
-    public GameObject completionPanel;
+    public GameObject CompletionPanel;
 
     private bool completionShown = false;
 
     void Start()
     {
-        if (completionPanel != null)
+        if (CompletionPanel != null)
         {
-            completionPanel.SetActive(false);
+            CompletionPanel.SetActive(false);
         }
 
-        if (feedbackText != null)
+        if (Objective_Text != null)
         {
-            feedbackText.text = "";
+            Objective_Text.text = "Collect and deposit 10 cans!";
         }
     }
 
@@ -33,33 +32,34 @@ public class GameplayUI : MonoBehaviour
         if (playerInventory == null)
             return;
 
-        carriedCansText.text =
-            "Cans Carried: " +
-            playerInventory.CarriedCans + "/5";
+        if (CarriedCans_Text != null)
+        {
+            CarriedCans_Text.text =
+                "Cans Carried: " +
+                playerInventory.CarriedCans + "/5";
+        }
 
-        depositedCansText.text =
-            "Cans Deposited: " +
-            playerInventory.TotalDeposited + "/10";
+        if (DepositedCans_Text != null)
+        {
+            DepositedCans_Text.text =
+                "Cans Deposited: " +
+                playerInventory.TotalDeposited + "/10";
+        }
 
         if (playerInventory.TotalDeposited >= 10 &&
             !completionShown)
         {
             completionShown = true;
 
-            completionPanel.SetActive(true);
-
-            if (objectiveText != null)
+            if (CompletionPanel != null)
             {
-                objectiveText.text = "MISSION COMPLETE!";
+                CompletionPanel.SetActive(true);
             }
-        }
-    }
 
-    public void ShowFeedback(string message)
-    {
-        if (feedbackText != null)
-        {
-            feedbackText.text = message;
+            if (Objective_Text != null)
+            {
+                Objective_Text.text = "MISSION COMPLETE!";
+            }
         }
     }
 }
