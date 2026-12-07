@@ -6,7 +6,12 @@ public class SceneLoader : MonoBehaviour
 {
     public void LoadLevel1()
     {
-        SceneManager.LoadScene("Level1_Park");
+        SceneManager.LoadScene("Level_1");
+    }
+
+    public void LoadMazeLevel()
+    {
+        SceneManager.LoadScene("MazeLvl_1");
     }
 
     public void QuitGame()
